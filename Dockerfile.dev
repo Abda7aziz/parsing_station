@@ -17,7 +17,7 @@ ENV FLASK_ENV=development
 COPY . .
 
 # Expose Flask default port
-EXPOSE 5000
+EXPOSE 8050
 
 # Run Flask with live reload
 CMD ["flask", "run"]
