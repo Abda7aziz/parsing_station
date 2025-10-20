@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  flask-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: parsestation_dev
+    ports:
+      - "8040:8050"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+    command: flask run
+
+  flask-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: parsestation_prod
+    ports:
+      - "8050:8050"
+    environment:
+      - FLASK_ENV=production
