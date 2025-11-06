@@ -4,7 +4,7 @@ from collections import Counter
 import fitz  # PyMuPDF
 from utils import Segment, clean_text, normalize_newlines
 
-def parse_pdf(path: str, doc_id: str, ocr: bool = False) -> List[Segment]:
+def parse_pdf(path: str, ocr: bool = False) -> List[Segment]:
     """Extract text from a PDF, with optional per-page OCR fallback.
 
     - Uses PyMuPDF text extraction first.
@@ -41,7 +41,6 @@ def parse_pdf(path: str, doc_id: str, ocr: bool = False) -> List[Segment]:
                 if filtered.strip():
                     segs.append(
                         Segment(
-                            doc_id,
                             clean_text(filtered),
                             page=i,
                             kind="text",
@@ -61,7 +60,6 @@ def parse_pdf(path: str, doc_id: str, ocr: bool = False) -> List[Segment]:
                     if ocr_text and ocr_text.strip():
                         segs.append(
                             Segment(
-                                doc_id,
                                 clean_text(ocr_text),
                                 page=i,
                                 kind="text",

@@ -11,10 +11,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Flask environment variables
 ENV FLASK_APP=app.py
 ENV FLASK_RUN_HOST=0.0.0.0
-ENV FLASK_ENV=development
-
-# Copy all project files (will be overridden by volume mount)
-COPY . .
+ENV FLASK_RUN_PORT=8050
+ENV FLASK_DEBUG=1
 
 # Expose Flask default port
 EXPOSE 8050

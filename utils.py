@@ -11,7 +11,6 @@ class Segment:
     are later transformed into delivery-sized chunks for downstream use.
 
     Fields:
-    - doc_id: Logical id for the document (stable across all chunks).
     - text: Raw extracted text (may be long; will be chunked later).
     - page: Page number for PDFs, if available.
     - section: Section/heading path for DOCX, if available.
@@ -19,7 +18,6 @@ class Segment:
     - meta: Arbitrary parser-provided metadata for this segment.
     """
 
-    doc_id: Optional[str]
     text: str
     page: Optional[int] = None
     section: Optional[str] = None
@@ -125,7 +123,9 @@ def chunk_text(text: str, max_chars: int = 1200, overlap: int = 0) -> List[str]:
     return chunks
 
 def segments_to_chunks(
+    domain,
     segments: List[Segment],
+    doc_title,
     max_chars: int = 1200,
     overlap: int = 0,
 ) -> Dict[str, List[Dict[str, Any]]]:
@@ -138,6 +138,7 @@ def segments_to_chunks(
     - Chunk ids are stable within a document: f"{doc_id}:{index:04d}".
     """
     out: List[Dict[str, Any]] = []
+    # print(segments[0])
     for seg in segments:
         # Base metadata copied across all chunks derived from this segment.
         base: Dict[str, Any] = {}
@@ -156,11 +157,23 @@ def segments_to_chunks(
         for i, part in enumerate(parts):
             out.append(
                 {
-                    "id": f"{seg.doc_id}:{i:04d}",
-                    "doc_id": seg.doc_id,
+                    ''
+                    # "id": f"{seg.doc_id}:{i:04d}",
+                    # "doc_id": seg.doc_id,
                     "text": part,
-                    "metadata": {**base, "chunk_index": i},
+                    "metadata": {**base},
+                    "chunk_index": str(i)
                 }
             )
+    # print(doc_title)
+    return {"domain": domain['domain_name'],
+            "domain_description": domain['description'],
+            "document_metadata": {'title':doc_title},
+            "chunks": out}
 
-    return {"chunks": out}
+
+    # class IngestRequest(BaseModel):
+    # domain: str
+    # domain_description: Optional[str] = ""  # default to empty string
+    # document_metadata: Dict[str, Any]
+    # chunks: List[Chunk]
